@@ -47,8 +47,7 @@
 <p class="lead">Sieh, wann du mit wenig Urlaub lange frei hast. Ohne Anmeldung, gespeichert wird nichts.</p>
 <form class="form" id="f" onsubmit="return false">
 <label class="full">Bundesland<select id="land"><option value="BW">Baden-Württemberg</option><option value="BY" selected>Bayern</option><option value="BE">Berlin</option><option value="BB">Brandenburg</option><option value="HB">Bremen</option><option value="HH">Hamburg</option><option value="HE">Hessen</option><option value="MV">Mecklenburg-Vorpommern</option><option value="NI">Niedersachsen</option><option value="NW">Nordrhein-Westfalen</option><option value="RP">Rheinland-Pfalz</option><option value="SL">Saarland</option><option value="SN">Sachsen</option><option value="ST">Sachsen-Anhalt</option><option value="SH">Schleswig-Holstein</option><option value="TH">Thüringen</option></select></label>
-<label>Urlaubstage<input id="days" type="number" inputmode="numeric" min="1" max="40" value="10"></label>
-<label>Am Stück höchstens<select id="max"><option value="4" selected>4 Urlaubstage</option><option value="10">10 Urlaubstage</option></select></label>
+<label class="full">Urlaubstage<input id="days" type="number" inputmode="numeric" min="1" max="40" value="10"></label>
 </form>
 <noscript><p>Der Planer braucht JavaScript. Fertige Listen findest du auf der Seite <a href="brueckentage-2027.html">Brückentage 2027</a>.</p></noscript>
 <p class="result" id="sum" aria-live="polite"></p>
@@ -59,7 +58,7 @@
 <h2>In Stempix eintragen</h2>
 <p>Hier siehst du nur Vorschläge. In der App rechnet der Urlaubs-Hebel mit deinen Arbeitstagen und deinem Resturlaub, und dein Urlaubskonto läuft mit. Das Urlaubskonto ist gratis, der Urlaubs-Hebel gehört zu Stempix Pro (14 Tage kostenlos testen).</p>
 <p><a class="btn" href="https://apps.apple.com/de/app/stempix-arbeitszeiterfassung/id6830632771">Stempix im App Store</a></p>
-<p class="note">Ohne Gewähr. Gerechnet mit Montag bis Freitag als Arbeitstagen, Heiligabend und Silvester als Arbeitstage. Feiertage, die nur in einzelnen Gemeinden gelten, fehlen. Ob und wann du Urlaub bekommst, entscheidet dein Arbeitgeber mit.</p>
+<p class="note">Ohne Gewähr. Gerechnet mit Montag bis Freitag als Arbeitstagen und höchstens vier Urlaubstagen am Stück, Heiligabend und Silvester als Arbeitstage. Feiertage, die nur in einzelnen Gemeinden gelten, fehlen. Ob und wann du Urlaub bekommst, entscheidet dein Arbeitgeber mit.</p>
 </section>
 </main>
 <footer class="wrap"><a href="./">Start</a><a href="./#hilfe">Hilfe und Kontakt</a><a href="urlaubsplaner.html">Urlaubsplaner</a><a href="brueckentage-2027.html">Brückentage 2027</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><a href="https://www.instagram.com/stemp.ix">Instagram</a></footer>
@@ -110,7 +109,7 @@ const $=id=>document.getElementById(id), WD=["Mo","Di","Mi","Do","Fr","Sa","So"]
 const M=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 const fmt=n=>WD[wd(n)]+". "+date(n).getUTCDate()+"."+(date(n).getUTCMonth()+1)+"."+(date(n).getUTCFullYear()===2027?"":date(n).getUTCFullYear());
 function draw(){
-  const budget=Math.min(40,Math.max(0,Math.floor(+$("days").value||0))), {set,h}=plan($("land").value,budget,+$("max").value);
+  const budget=Math.min(40,Math.max(0,Math.floor(+$("days").value||0))), {set,h}=plan($("land").value,budget,4);
   const used=set.reduce((a,k)=>a+k.vac.length,0), total=set.reduce((a,k)=>a+k.t-k.s+1,0), tage=n=>n+(n===1?" Urlaubstag":" Urlaubstage");
   $("sum").textContent=set.length?"Aus "+used+(used===1?" Urlaubstag werden ":" Urlaubstagen werden ")+total+" freie Tage.":"Gib mindestens einen Urlaubstag ein.";
   $("rest").textContent=set.length&&budget>used?"Übrig: "+tage(budget-used)+". Dafür gibt es keinen passenden Brückentag mehr, die kannst du frei verplanen.":"";
