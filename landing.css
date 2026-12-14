@@ -1,0 +1,92 @@
+/* Landingpage, baut auf den Farben aus style.css auf */
+html { scroll-behavior: smooth; }
+.landing { --tint: #F2F2F7; --muted: #97B6C0; --on-accent: #fff; --track: #D9D9DE; }
+@media (prefers-color-scheme: dark) { .landing { --tint: #1C1C1E; --muted: #3C5E66; --on-accent: #0B2A31; --track: #38383A; } }
+.landing main { max-width: none; padding: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+.narrow { max-width: 720px; }
+.landing section { padding-top: 56px; padding-bottom: 56px; }
+.landing h1 { font-size: clamp(40px, 8vw, 68px); line-height: 1.05; letter-spacing: -.025em; margin: 0 0 20px; }
+.landing h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 16px; }
+.landing h3 { font-size: 24px; line-height: 1.25; margin: 0 0 8px; }
+.landing .lead { max-width: 32em; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; }
+.top { margin-bottom: 0; }
+.top nav { display: flex; gap: 24px; margin-left: auto; }
+.top nav a { color: var(--text); text-decoration: none; }
+.btn { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; font-size: 18px; padding: 15px 28px; border-radius: 999px; }
+.btn:hover { filter: brightness(1.12); }
+.btn.small { font-size: 15px; padding: 8px 18px; }
+a:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.note { margin-top: 14px; color: var(--secondary); font-size: 15px; }
+
+.hero, .feature { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 48px; }
+.phone { margin: 0 auto; width: 100%; max-width: 300px; padding: 9px; background: #1C1C1E; border: 1px solid #48484A; border-radius: 48px; }
+.phone img { display: block; width: 100%; height: auto; border-radius: 39px; }
+.feature { grid-template-columns: 1fr 1fr; padding: 40px 0; }
+.feature.flip > div { order: 2; }
+.feature p, .watch p { max-width: 30em; }
+.tier { font-size: 15px; color: var(--secondary); }
+.tier.pro { color: var(--accent); font-weight: 600; }
+
+/* Tagesleiste wie in der App */
+.day { text-align: center; }
+.clock { display: block; font-size: clamp(64px, 14vw, 128px); font-weight: 200; line-height: 1.1; font-variant-numeric: tabular-nums; margin-top: 16px; }
+.status { font-weight: 600; color: var(--accent); }
+.bar { position: relative; display: flex; height: 22px; background: var(--track); border-radius: 11px; margin-top: 24px; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+#a { background: var(--muted); border-radius: 11px 0 0 11px; }
+#b { position: absolute; left: 45%; max-width: 55%; border-radius: 0 11px 11px 0; }
+.bar b { position: absolute; left: 85%; top: -6px; bottom: -6px; width: 3px; background: var(--text); }
+.hours { display: flex; justify-content: space-between; font-size: 13px; color: var(--secondary); margin: 8px 0 24px; }
+.day input { display: block; width: 100%; height: 44px; accent-color: var(--accent); }
+.day label { font-variant-numeric: tabular-nums; }
+
+.watch { display: flex; gap: 48px; align-items: center; justify-content: center; }
+.watch img { width: 200px; height: auto; border-radius: 44px; border: 10px solid #1C1C1E; background: #000; }
+
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0 32px; }
+.plans > div { padding: 28px; border-radius: 20px; background: var(--tint); }
+.plans .pro-plan { background: transparent; border: 2px solid var(--accent); }
+.price { font-size: 44px; font-weight: 300; margin: 0 0 16px; }
+.price small { font-size: 17px; color: var(--secondary); }
+.plans li { margin-bottom: 6px; }
+
+.landing .privacy { background: var(--accent); color: var(--on-accent); }
+.privacy p { max-width: 36em; font-size: 19px; }
+.privacy a { color: inherit; }
+
+details { border-bottom: 1px solid var(--separator); }
+summary { cursor: pointer; padding: 16px 0; font-weight: 600; }
+details p { padding-bottom: 8px; }
+.end { text-align: center; }
+.end h2 { margin-bottom: 28px; }
+footer.wrap { max-width: 1040px; padding-bottom: 40px; }
+footer p { margin-top: 12px; font-size: 13px; }
+
+@media (max-width: 720px) {
+  .top nav { display: none; }
+  .hero, .feature, .plans { grid-template-columns: 1fr; gap: 32px; }
+  .hero { padding-top: 32px !important; }
+  .feature.flip > div { order: 0; }
+  .phone { max-width: 260px; }
+  .watch { flex-direction: column; gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.guide table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; margin-bottom: 20px; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--separator); }
+.guide td:last-child, .guide th:last-child { white-space: nowrap; padding-right: 0; }
+.guide td span { color: var(--secondary); }
+
+/* Handy */
+footer a { display: inline-block; padding: 10px 0; }
+@media (max-width: 720px) {
+  .landing .top { position: sticky; top: 0; z-index: 10; flex-wrap: wrap; row-gap: 0; background: var(--background); border-bottom: 1px solid var(--separator); padding-top: max(10px, env(safe-area-inset-top)); }
+  .top nav { display: flex; order: 3; width: 100%; margin: 0; justify-content: space-between; }
+  .top nav a { padding: 11px 0; font-size: 15px; }
+  .btn.small { padding: 11px 20px; }
+  .landing section { scroll-margin-top: 110px; padding-top: 40px; padding-bottom: 40px; }
+  .hero .btn, .end .btn, #preis > .btn { display: block; text-align: center; }
+}
