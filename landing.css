@@ -22,7 +22,7 @@ a:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid
 .note { margin-top: 14px; color: var(--secondary); font-size: 15px; }
 
 .hero, .feature { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 48px; }
-.phone { margin: 0 auto; width: 100%; max-width: 300px; padding: 9px; background: #1C1C1E; border: 1px solid #48484A; border-radius: 48px; }
+.phone { margin: 0 auto; width: 100%; max-width: 260px; padding: 9px; background: #1C1C1E; border: 1px solid #48484A; border-radius: 48px; }
 .phone img { display: block; width: 100%; height: auto; border-radius: 39px; }
 .feature { grid-template-columns: 1fr 1fr; padding: 40px 0; }
 .feature.flip > div { order: 2; }
@@ -114,3 +114,18 @@ footer a { display: inline-block; padding: 10px 0; }
   background: linear-gradient(transparent, var(--wash) 96px, var(--wash) calc(100% - 96px), transparent);
 }
 .landing .end::before { background: linear-gradient(transparent, var(--wash)); }
+
+/* Handy: weniger Höhe pro Abschnitt, damit Bild und Text auf einen Bildschirm passen */
+@media (max-width: 720px) {
+  .landing .hero { gap: 10px; padding-top: 10px !important; padding-bottom: 24px !important; }
+  .hero .phone { width: min(34vw, 132px); min-width: 0; padding: 5px; border-radius: 26px; }
+  .hero .phone img { border-radius: 23px; }
+  .hero .lead { margin: 2px 0 4px; font-size: 17px; }
+  .hero .note { font-size: 14px; }
+  .landing section { padding-top: 28px; padding-bottom: 28px; }
+  .feature { padding: 12px 0; gap: 14px; }
+  .landing h3 { font-size: 21px; margin-bottom: 4px; }
+  .feature p { margin: 0 0 6px; font-size: 16px; }
+  .feature .phone { width: min(46vw, 180px); padding: 6px; border-radius: 30px; }
+  .feature .phone img { border-radius: 24px; }
+}
