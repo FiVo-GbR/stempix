@@ -90,3 +90,17 @@ footer a { display: inline-block; padding: 10px 0; }
   .landing section { scroll-margin-top: 110px; padding-top: 40px; padding-bottom: 40px; }
   .hero .btn, .end .btn, #preis > .btn { display: block; text-align: center; }
 }
+
+/* Handy: Menü als Leiste, erster Screenshot direkt unter der Überschrift */
+@media (max-width: 720px) {
+  .top nav { justify-content: stretch; gap: 0; margin: 8px 0 10px; padding: 3px; background: var(--tint); border-radius: 999px; }
+  .top nav a { flex: 1; text-align: center; padding: 7px 0; }
+  .landing .hero { display: flex; flex-direction: column; gap: 16px; padding-top: 18px !important; text-align: center; }
+  .hero > div { display: contents; }
+  .landing .hero h1 { text-wrap: balance; order: 1; font-size: clamp(28px, 8vw, 34px); margin: 0; }
+  .hero .phone { order: 2; width: min(56vw, 30svh, 260px); min-width: 180px; padding: 6px; border-radius: 34px; }
+  .hero .phone img { border-radius: 28px; }
+  .hero .lead { order: 3; margin: 8px 0 0; }
+  .hero .btn { order: 4; align-self: stretch; }
+  .hero .note { order: 5; margin: 0; }
+}
