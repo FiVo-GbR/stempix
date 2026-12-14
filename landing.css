@@ -104,3 +104,13 @@ footer a { display: inline-block; padding: 10px 0; }
   .hero .btn { order: 4; align-self: stretch; }
   .hero .note { order: 5; margin: 0; }
 }
+
+/* Weiche Farbübergänge zwischen den Abschnitten */
+.landing { --wash: #E6F1F3; overflow-x: clip; }
+@media (prefers-color-scheme: dark) { .landing { --wash: #0F2227; } }
+.landing .day, .landing .watch, .landing #hilfe, .landing .end { position: relative; isolation: isolate; }
+.landing .day::before, .landing .watch::before, .landing #hilfe::before, .landing .end::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: linear-gradient(transparent, var(--wash) 96px, var(--wash) calc(100% - 96px), transparent);
+}
+.landing .end::before { background: linear-gradient(transparent, var(--wash)); }
