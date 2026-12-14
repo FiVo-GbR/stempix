@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6830632771">
+<title>Urlaubsplaner 2027: Brückentage für deine Urlaubstage</title>
+<meta name="description" content="Kostenloser Urlaubsplaner 2027: Bundesland und Urlaubstage eingeben und sehen, wann du mit wenig Urlaub lange frei hast. Ohne Anmeldung, nichts wird gespeichert.">
+<link rel="canonical" href="https://stempix-app.de/urlaubsplaner.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Urlaubsplaner 2027: Brückentage für deine Urlaubstage">
+<meta property="og:description" content="Kostenloser Urlaubsplaner 2027: Bundesland und Urlaubstage eingeben und sehen, wann du mit wenig Urlaub lange frei hast. Ohne Anmeldung, nichts wird gespeichert.">
+<meta property="og:image" content="https://stempix-app.de/img/share.png">
+<meta property="og:url" content="https://stempix-app.de/urlaubsplaner.html">
+<link rel="icon" href="stempix-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="landing.css">
+<style>
+.planer h1 { font-size: clamp(32px, 8vw, 56px) !important; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+.form label { display: block; font-size: 14px; color: var(--secondary); }
+.form .full { grid-column: 1 / -1; }
+.form select, .form input { width: 100%; height: 48px; margin-top: 4px; padding: 0 12px; font: inherit; font-size: 17px; color: var(--text); background: var(--tint); border: 1px solid var(--separator); border-radius: 12px; }
+.result { font-size: 24px; font-weight: 600; line-height: 1.3; margin: 8px 0; }
+.blocks { list-style: none; padding: 0; }
+.blocks li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--separator); }
+.blocks span { display: block; font-size: 14px; color: var(--secondary); }
+.blocks b:last-child { white-space: nowrap; color: var(--accent); }
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px; margin: 24px 0; }
+.months h3 { font-size: 16px !important; margin: 0 0 6px !important; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+.grid i { font-style: normal; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+.we { color: var(--secondary); }
+.in { background: var(--wash); }
+.ho { box-shadow: inset 0 0 0 1.5px var(--accent); font-weight: 700; }
+.va { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; }
+</style>
+</head>
+<body class="landing">
+<header class="top wrap"><a class="brand" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M512 262A250 250 0 1 1 295.5 387" fill="none" stroke="currentColor" stroke-width="96"/><circle cx="387" cy="295.5" r="48" fill="currentColor"/></svg>Stempix</a><a class="btn small" href="https://apps.apple.com/de/app/stempix-arbeitszeiterfassung/id6830632771">Laden</a></header>
+<main>
+<section class="wrap narrow planer">
+<h1>Urlaubsplaner 2027</h1>
+<p class="lead">Sieh, wann du mit wenig Urlaub lange frei hast. Ohne Anmeldung, gespeichert wird nichts.</p>
+<form class="form" id="f" onsubmit="return false">
+<label class="full">Bundesland<select id="land"><option value="BW">Baden-Württemberg</option><option value="BY" selected>Bayern</option><option value="BE">Berlin</option><option value="BB">Brandenburg</option><option value="HB">Bremen</option><option value="HH">Hamburg</option><option value="HE">Hessen</option><option value="MV">Mecklenburg-Vorpommern</option><option value="NI">Niedersachsen</option><option value="NW">Nordrhein-Westfalen</option><option value="RP">Rheinland-Pfalz</option><option value="SL">Saarland</option><option value="SN">Sachsen</option><option value="ST">Sachsen-Anhalt</option><option value="SH">Schleswig-Holstein</option><option value="TH">Thüringen</option></select></label>
+<label>Urlaubstage<input id="days" type="number" inputmode="numeric" min="1" max="40" value="10"></label>
+<label>Am Stück höchstens<select id="max"><option value="4" selected>4 Urlaubstage</option><option value="10">10 Urlaubstage</option></select></label>
+</form>
+<noscript><p>Der Planer braucht JavaScript. Fertige Listen findest du auf der Seite <a href="brueckentage-2027.html">Brückentage 2027</a>.</p></noscript>
+<p class="result" id="sum" aria-live="polite"></p>
+<p id="rest" class="note"></p>
+<ul class="blocks" id="list"></ul>
+<p class="key"><span><i class="va"></i>Urlaub</span><span><i class="ho"></i>Feiertag</span><span><i class="in" style="border:1px solid var(--separator)"></i>freier Block</span></p>
+<div class="months" id="cal"></div>
+<h2>In Stempix eintragen</h2>
+<p>Hier siehst du nur Vorschläge. In der App rechnet der Urlaubs-Hebel mit deinen Arbeitstagen und deinem Resturlaub, und dein Urlaubskonto läuft mit. Das Urlaubskonto ist gratis, der Urlaubs-Hebel gehört zu Stempix Pro (14 Tage kostenlos testen).</p>
+<p><a class="btn" href="https://apps.apple.com/de/app/stempix-arbeitszeiterfassung/id6830632771">Stempix im App Store</a></p>
+<p class="note">Ohne Gewähr. Gerechnet mit Montag bis Freitag als Arbeitstagen, Heiligabend und Silvester als Arbeitstage. Feiertage, die nur in einzelnen Gemeinden gelten, fehlen. Ob und wann du Urlaub bekommst, entscheidet dein Arbeitgeber mit.</p>
+</section>
+</main>
+<footer class="wrap"><a href="./">Start</a><a href="./#hilfe">Hilfe und Kontakt</a><a href="urlaubsplaner.html">Urlaubsplaner</a><a href="brueckentage-2027.html">Brückentage 2027</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><a href="https://www.instagram.com/stemp.ix">Instagram</a></footer>
+<script>
+const DAY=864e5, D=(y,m,d)=>Date.UTC(y,m-1,d)/DAY, date=n=>new Date(n*DAY), wd=n=>(date(n).getUTCDay()+6)%7;
+function easter(y){const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-h-c%4)%7,m=(a+11*h+22*l)/451|0,x=h+l-7*m+114;return D(y,x/31|0,x%31+1)}
+function holidays(y,r){
+  const o=easter(y),h=new Map(),add=(d,n)=>h.set(d,n),is=s=>s.split(" ").includes(r);
+  add(D(y,1,1),"Neujahr");add(o-2,"Karfreitag");add(o+1,"Ostermontag");add(D(y,5,1),"Tag der Arbeit");add(o+39,"Christi Himmelfahrt");add(o+50,"Pfingstmontag");add(D(y,10,3),"Tag der Deutschen Einheit");add(D(y,12,25),"1. Weihnachtstag");add(D(y,12,26),"2. Weihnachtstag");
+  if(is("BW BY ST"))add(D(y,1,6),"Heilige Drei Könige");
+  if(is("BE MV"))add(D(y,3,8),"Frauentag");
+  if(is("BW BY HE NW RP SL"))add(o+60,"Fronleichnam");
+  if(r==="SL")add(D(y,8,15),"Mariä Himmelfahrt");
+  if(r==="TH")add(D(y,9,20),"Weltkindertag");
+  if(is("BB MV SN ST TH HB HH NI SH"))add(D(y,10,31),"Reformationstag");
+  if(is("BW BY NW RP SL"))add(D(y,11,1),"Allerheiligen");
+  if(r==="SN"){const a=D(y,11,23);add(a-((wd(a)-2+7)%7||7),"Buß- und Bettag")}
+  return h;
+}
+function plan(r,budget,max){
+  const h=new Map([2026,2027,2028].flatMap(y=>[...holidays(y,r)])), free=d=>wd(d)>4||h.has(d), first=D(2027,1,1), last=D(2027,12,31), c=[];
+  for(let d=first;d<=last;d++){
+    if(free(d))continue;
+    const vac=[];
+    for(let e=d;e<=last&&vac.length<max;e++){
+      if(free(e))continue;
+      vac.push(e);
+      let s=vac[0],t=e; while(free(s-1))s--; while(free(t+1))t++;
+      const names=[];let need=0;
+      for(let x=s;x<=t;x++){if(!free(x))need++; else if(h.has(x)&&wd(x)<5)names.push(h.get(x))}
+      if(need===vac.length&&names.length&&(t-s+1)/need>=2)c.push({s,t,vac:[...vac],names});
+    }
+  }
+  c.sort((a,b)=>a.t-b.t);
+  /* beste Kombination ohne Überschneidung: möglichst viele freie Tage, dann wenig Urlaub */
+  const best=[Array(budget+1).fill(null).map(()=>({v:0,set:[]}))];
+  c.forEach((k,i)=>{
+    let p=i; while(p>0&&c[p-1].t>=k.s)p--;
+    best.push(best[i].map((skip,b)=>{
+      const n=k.vac.length; if(n>b)return skip;
+      const prev=best[p][b-n], v=prev.v+(k.t-k.s+1)*1000-n;
+      return v>skip.v?{v,set:[...prev.set,k]}:skip;
+    }));
+  });
+  return {set:best[c.length][budget].set,h};
+}
+const $=id=>document.getElementById(id), WD=["Mo","Di","Mi","Do","Fr","Sa","So"];
+const M=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const fmt=n=>WD[wd(n)]+". "+date(n).getUTCDate()+"."+(date(n).getUTCMonth()+1)+"."+(date(n).getUTCFullYear()===2027?"":date(n).getUTCFullYear());
+function draw(){
+  const budget=Math.min(40,Math.max(0,Math.floor(+$("days").value||0))), {set,h}=plan($("land").value,budget,+$("max").value);
+  const used=set.reduce((a,k)=>a+k.vac.length,0), total=set.reduce((a,k)=>a+k.t-k.s+1,0), tage=n=>n+(n===1?" Urlaubstag":" Urlaubstage");
+  $("sum").textContent=set.length?"Aus "+used+(used===1?" Urlaubstag werden ":" Urlaubstagen werden ")+total+" freie Tage.":"Gib mindestens einen Urlaubstag ein.";
+  $("rest").textContent=set.length&&budget>used?"Übrig: "+tage(budget-used)+". Dafür gibt es keinen passenden Brückentag mehr, die kannst du frei verplanen.":"";
+  $("list").innerHTML=set.map(k=>"<li><div><b>"+fmt(k.s)+" bis "+fmt(k.t)+"</b><span>"+k.names.join(", ")+" · Urlaub: "+k.vac.map(fmt).join(", ")+"</span></div><b>"+k.vac.length+" → "+(k.t-k.s+1)+"</b></li>").join("");
+  const vac=new Set(set.flatMap(k=>k.vac));
+  $("cal").innerHTML=M.map((name,m)=>{
+    const a=D(2027,m+1,1), e=D(2027,m+2,1);
+    let g="<i></i>".repeat(wd(a));
+    for(let d=a;d<e;d++){
+      const cls=vac.has(d)?"va":[set.some(k=>d>=k.s&&d<=k.t)?"in":"",h.has(d)?"ho":"",wd(d)>4?"we":""].join(" ");
+      g+='<i class="'+cls+'"'+(h.has(d)?' title="'+h.get(d)+'"':'')+">"+date(d).getUTCDate()+"</i>";
+    }
+    return "<div><h3>"+name+'</h3><div class="grid">'+g+"</div></div>";
+  }).join("");
+}
+$("f").addEventListener("input",draw);draw();
+</script>
+</body>
+</html>
